@@ -6,7 +6,6 @@ use App\Models\LandingFeature;
 use App\Models\LandingSetting;
 use App\Models\LandingShowcase;
 use App\Models\LandingStat;
-use App\Models\LandingTestimonial;
 use Illuminate\Database\Seeder;
 
 class LandingContentSeeder extends Seeder
@@ -15,23 +14,23 @@ class LandingContentSeeder extends Seeder
     {
         // 1. Settings
         $settings = [
-            'hero_badge'           => '✨ Aplikasi Itinerary #1 buat Berdua',
-            'hero_title'           => 'Rencana Seru, Bareng-Bareng! 🎒',
-            'hero_subtitle'        => 'Aplikasi perencanaan perjalanan yang bikin liburanmu makin asyik, rapi, dan terorganisir tanpa ribet adu argumen budget.',
-            'hero_btn_primary'     => 'Mulai Sekarang 🔥',
-            'hero_btn_secondary'   => 'Sudah Punya Akun',
+            'hero_badge'           => 'Khusus Perjalanan Berdua',
+            'hero_title'           => 'Rencana Seru, Bareng-Bareng.',
+            'hero_subtitle'        => 'Susun itinerary harian per sesi Pagi, Siang, dan Malam khusus untuk dua orang. Catat pengeluaran bersama, voting destinasi wishlist, dan simpan kenangan dalam satu tempat.',
+            'hero_btn_primary'     => 'Buat Trip Berdua',
+            'hero_btn_secondary'   => 'Masuk ke Akun',
             'marquee_destinations' => 'BALI • JOGJA • LOMBOK • RAJA AMPAT • BANDUNG • LABUAN BAJO • MALANG • SURABAYA • UBUD • FLORES',
-            'cta_badge'            => 'Tunggu Apa Lagi? 🎒',
-            'cta_title'            => 'Siap untuk Liburan Berikutnya?',
-            'cta_subtitle'         => 'Yuk bikin itinerary pertamamu di TwoGo secara gratis!',
-            'cta_btn'              => 'Buat Trip Sekarang 🚀',
-            'footer_tagline'       => 'Rencana Seru, Bareng-Bareng! Aplikasi itinerary & budget tracker perjalanan #1 di Indonesia.',
+            'cta_badge'            => 'Gratis untuk Berdua',
+            'cta_title'            => 'Siap Rencanakan Trip Berdua Berikutnya?',
+            'cta_subtitle'         => 'Buat itinerary perdana dengan partner atau bestie tanpa ribet hitung manual.',
+            'cta_btn'              => 'Susun Itinerary Gratis',
+            'footer_tagline'       => 'Aplikasi perencanaan itinerary, split budget, wishlist, dan dokumentasi perjalanan khusus untuk dua orang.',
             'footer_email'         => 'adventuretwogo@gmail.com',
-            'news_sidebar_ad_html' => '<div class="p-6 bg-[#FF6B9D] text-white border-[3px] border-[#1A1A2E] shadow-[4px_4px_0px_#1A1A2E] rounded-2xl space-y-4">
-    <div class="inline-block px-2.5 py-0.5 bg-white text-[#1A1A2E] border-2 border-[#1A1A2E] rounded font-heading font-extrabold text-[10px]">PROMO SPESIAL</div>
-    <h4 class="font-heading font-extrabold text-lg text-white">Rencana Trip Makin Asyik & Rapi! 🎒</h4>
-    <p class="text-xs font-bold text-white opacity-90 leading-relaxed">Susun rencana perjalanan bersama partner impianmu. Coba fitur Itinerary Builder & Auto Budgeting gratis di TwoGo sekarang!</p>
-    <a href="/register" class="inline-block w-full text-center py-2 bg-[#FFE156] hover:bg-[#ffd829] text-[#1A1A2E] border-2 border-[#1A1A2E] shadow-[2px_2px_0px_#1A1A2E] rounded-xl font-heading font-extrabold text-xs transition-all">Mulai Buat Rencana 🚀</a>
+            'news_sidebar_ad_html' => '<div class="p-6 bg-[#FF6B9D] text-[#1A1A2E] border-[3px] border-[#1A1A2E] shadow-[4px_4px_0px_#1A1A2E] rounded-xl space-y-4">
+    <div class="inline-block px-2.5 py-0.5 bg-white text-[#1A1A2E] border-[2px] border-[#1A1A2E] rounded-lg font-heading font-extrabold text-[10px]">TRIP BERDUA</div>
+    <h4 class="font-heading font-extrabold text-lg text-[#1A1A2E]">Rencana Trip Lebih Rapi Berdua</h4>
+    <p class="text-xs font-bold text-[#1A1A2E] leading-relaxed">Susun jadwal Pagi, Siang, Malam dan hitung split budget otomatis bersama partner perjalananmu di TwoGo.</p>
+    <a href="/register" class="inline-block w-full text-center py-2.5 bg-[#FFE156] hover:bg-[#ffd829] text-[#1A1A2E] border-[3px] border-[#1A1A2E] shadow-[2px_2px_0px_#1A1A2E] rounded-xl font-heading font-extrabold text-xs transition-all">Buat Trip Berdua</a>
 </div>',
         ];
 
@@ -39,39 +38,47 @@ class LandingContentSeeder extends Seeder
             LandingSetting::setValue($key, $value);
         }
 
-        // 2. Features
+        // 2. Features (5 core features per README.md)
         $features = [
             [
-                'title'       => 'Timeline Fleksibel',
-                'description' => 'Atur jadwal per hari dengan santai. Pagi, Siang, Malam tanpa dikejar waktu karena liburan butuh kepastian tanpa stres.',
-                'icon'        => '📅',
+                'title'       => 'Timeline Fleksibel (Pagi, Siang, Malam)',
+                'description' => 'Jadwal dibagi ke sesi santai Pagi, Siang, dan Malam. Lengkap dengan checklist selesai, estimasi biaya, kategori kegiatan, dan tautan Google Maps.',
+                'icon'        => '01',
                 'bg_color'    => '#00D4AA',
                 'text_color'  => '#1A1A2E',
                 'order'       => 1,
             ],
             [
-                'title'       => 'Budget Tracker',
-                'description' => 'Catat pengeluaran bersama secara riil. Siapa bayar apa langsung tercatat rapi dan otomatis ngitung pembagian utang.',
-                'icon'        => '💰',
+                'title'       => 'Budget Tracker & Auto-Settlement',
+                'description' => 'Catat pengeluaran per kategori, pantau total budget vs terpakai, dan hitung otomatis siapa bayar ke siapa dengan pembagian rata.',
+                'icon'        => '02',
                 'bg_color'    => '#FFE156',
                 'text_color'  => '#1A1A2E',
                 'order'       => 2,
             ],
             [
-                'title'       => 'Wishlist Destinasi',
-                'description' => 'Kumpulkan ide destinasi di bucket list bersama. Pilih dan vote tempat mana saja yang wajib dikunjungi.',
-                'icon'        => '📍',
+                'title'       => 'Wishlist & Voting Destinasi',
+                'description' => 'Simpan ide wisata atau kuliner sebelum masuk itinerary. Tandai prioritas Wajib Banget, Pengen, atau Kalau Sempat lalu voting berdua.',
+                'icon'        => '03',
                 'bg_color'    => '#FF6B9D',
-                'text_color'  => '#FFFFFF',
+                'text_color'  => '#1A1A2E',
                 'order'       => 3,
             ],
             [
-                'title'       => 'Dokumentasi',
-                'description' => 'Abadikan momen dan berkas perjalanan. Foto serta catatan tiket tersimpan rapi per trip sebagai kenangan digital.',
-                'icon'        => '📸',
+                'title'       => 'Dokumentasi & Kenangan',
+                'description' => 'Unggah foto perjalanan, tulis catatan atau jurnal mini harian, dan simpan rapi sebagai galeri per trip.',
+                'icon'        => '04',
                 'bg_color'    => '#7B2FF7',
                 'text_color'  => '#FFFFFF',
                 'order'       => 4,
+            ],
+            [
+                'title'       => 'Pertemanan & Kode Invite 6 Digit',
+                'description' => 'Cari sesama pengguna dan undang partner lewat kode invite 6 digit. Anggota tiap trip dibatasi maksimal 2 orang.',
+                'icon'        => '05',
+                'bg_color'    => '#FFFFFF',
+                'text_color'  => '#1A1A2E',
+                'order'       => 5,
             ],
         ];
 
@@ -82,28 +89,28 @@ class LandingContentSeeder extends Seeder
         // 3. Showcases
         $showcases = [
             [
-                'section_badge' => 'Fitur #1 • Itinerary Builder',
-                'title'         => 'Timeline & Itinerary Harian yang Terstruktur',
-                'description'   => 'Menyusun kegiatan harian dari pagi hingga malam jadi lebih mudah. Setiap aktivitas dilengkapi lokasi, jam, dan status penyelesaian.',
+                'section_badge' => 'Itinerary Builder',
+                'title'         => 'Timeline Sesi Pagi, Siang, Malam yang Fleksibel',
+                'description'   => 'Susun rencana kegiatan harian tanpa tekanan jam per menit. Setiap destinasi menyimpan estimasi biaya, kategori, dan link Google Maps.',
                 'bullet_points' => [
-                    'Pengelompokan jadwal per hari yang fleksibel',
-                    'Penanda aktivitas selesai (Checklist real-time)',
-                    'Sistem bonus XP setiap kegiatan dituntaskan',
+                    'Sesi santai Pagi, Siang, dan Malam per hari perjalanan',
+                    'Checklist kegiatan selesai dengan estimasi biaya dan kategori',
+                    'Tautan langsung ke Google Maps untuk navigasi di lokasi',
                 ],
-                'badge_color'   => '#4361EE',
+                'badge_color'   => '#7B2FF7',
                 'mockup_type'   => 'itinerary',
                 'order'         => 1,
             ],
             [
-                'section_badge' => 'Fitur #2 • Budget & Split Bill',
-                'title'         => 'Auto Hitung Budget & Transparan Berdua',
-                'description'   => 'Tidak perlu lagi mencatat manual di kertas atau kalkulator HP. Setiap pengeluaran langsung dihitung secara otomatis siapa bayar apa.',
+                'section_badge' => 'Budget & Settlement',
+                'title'         => 'Auto-Settlement & Pantau Anggaran Berdua',
+                'description'   => 'Catat setiap pengeluaran sesuai kategori dan pembayar. Sistem langsung menghitung selisih split equal agar tidak ada salah hitung sepulang liburan.',
                 'bullet_points' => [
-                    'Pencatatan pengeluaran riil per kategori',
-                    'Kalkulasi otomatis utang-piutang antar partner',
-                    'Pantau sisa anggaran trip secara transparan',
+                    'Ringkasan total budget vs dana terpakai per trip',
+                    'Pencatatan pengeluaran per kategori (Akomodasi, Transportasi, Kuliner)',
+                    'Kalkulasi otomatis siapa bayar ke siapa berdasarkan split equal',
                 ],
-                'badge_color'   => '#FF6B9D',
+                'badge_color'   => '#00D4AA',
                 'mockup_type'   => 'budget',
                 'order'         => 2,
             ],
@@ -113,7 +120,7 @@ class LandingContentSeeder extends Seeder
             LandingShowcase::updateOrCreate(['title' => $s['title']], $s);
         }
 
-        // 4. Stats
+        // 4. Stats (metrics kept as-is per user instruction; contrast fixed on #FF6B9D)
         $stats = [
             [
                 'number'     => '15.000+',
@@ -133,13 +140,13 @@ class LandingContentSeeder extends Seeder
                 'number'     => '4.9 ★',
                 'label'      => 'Rating Kepuasan',
                 'bg_color'   => '#FF6B9D',
-                'text_color' => '#FFFFFF',
+                'text_color' => '#1A1A2E',
                 'order'      => 3,
             ],
             [
                 'number'     => '28.000+',
                 'label'      => 'Trip Selesai',
-                'bg_color'   => '#4361EE',
+                'bg_color'   => '#7B2FF7',
                 'text_color' => '#FFFFFF',
                 'order'      => 4,
             ],
@@ -147,30 +154,6 @@ class LandingContentSeeder extends Seeder
 
         foreach ($stats as $st) {
             LandingStat::updateOrCreate(['label' => $st['label']], $st);
-        }
-
-        // 5. Testimonials
-        $testimonials = [
-            [
-                'user_name'    => 'Budi & Sarah',
-                'user_tier'    => 'Traveler Sejati 🌟',
-                'quote'        => 'Liburan ke Bali minggu lalu rapi banget pakenya TwoGo! Gak pake adu argumen soal pengeluaran karena utang-piutang langsung auto dihitung. Recommended parah!',
-                'avatar_emoji' => '🌟',
-                'bg_color'     => '#FFF3C4',
-                'order'        => 1,
-            ],
-            [
-                'user_name'    => 'Reza & Amanda',
-                'user_tier'    => 'TwoGo-er Legend 👑',
-                'quote'        => 'Buat itinerary berdua sama doi langsung gampang. Tinggal nyusun hari demi hari trus foto kenangannya tersimpan rapi per trip. Gak bingung nyari foto lama.',
-                'avatar_emoji' => '👑',
-                'bg_color'     => '#FFD1E3',
-                'order'        => 2,
-            ],
-        ];
-
-        foreach ($testimonials as $t) {
-            LandingTestimonial::updateOrCreate(['user_name' => $t['user_name']], $t);
         }
     }
 }
